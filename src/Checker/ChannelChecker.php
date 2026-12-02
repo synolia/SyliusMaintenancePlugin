@@ -27,7 +27,7 @@ class ChannelChecker implements IsMaintenanceCheckerInterface
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function isMaintenance(MaintenanceConfiguration $configuration, Request $request): bool
     {
