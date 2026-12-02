@@ -9,7 +9,7 @@
     ],
     "license": "EUPL-1.2",
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "jaybizzle/crawler-detect": "^1.2",
         "sylius/sylius": "^2.2",
         "webmozart/assert": "^1.11"
