@@ -1,8 +1,7 @@
-[![License](https://badgen.net/github/license/synolia/SyliusMaintenancePlugin)](https://github.com/synolia/SyliusMaintenancePlugin/blob/main/LICENSE)
-[![CI - Analysis](https://github.com/synolia/SyliusMaintenancePlugin/actions/workflows/analysis.yaml/badge.svg?branch=main)](https://github.com/synolia/SyliusMaintenancePlugin/actions/workflows/analysis.yaml)
-[![CI - Sylius](https://github.com/synolia/SyliusMaintenancePlugin/actions/workflows/sylius.yaml/badge.svg?branch=main)](https://github.com/synolia/SyliusMaintenancePlugin/actions/workflows/sylius.yaml)
-[![Version](https://badgen.net/github/tag/synolia/SyliusMaintenancePlugin?label=Version)](https://packagist.org/packages/synolia/sylius-maintenance-plugin)
-[![Total Downloads](https://poser.pugx.org/synolia/sylius-maintenance-plugin/downloads)](https://packagist.org/packages/synolia/sylius-maintenance-plugin)
+[![License](https://img.shields.io/packagist/l/synolia/sylius-maintenance-plugin.svg)](https://github.com/synolia/SyliusMaintenancePlugin/blob/main/LICENSE)
+[![CI](https://github.com/synolia/SyliusMaintenancePlugin/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/synolia/SyliusMaintenancePlugin/actions/workflows/ci.yaml)
+[![Version](https://img.shields.io/packagist/v/synolia/sylius-maintenance-plugin.svg)](https://packagist.org/packages/synolia/sylius-maintenance-plugin)
+[![Total Downloads](https://img.shields.io/packagist/dt/synolia/sylius-maintenance-plugin.svg)](https://packagist.org/packages/synolia/sylius-maintenance-plugin)
 
 <p align="center">
     <a href="https://sylius.com" target="_blank">
@@ -32,12 +31,12 @@ When your website is under maintenance, the plugin lets you:
 
 ## Requirements
 
-|         | Version                                            |
-|:--------|:---------------------------------------------------|
-| PHP     | ^8.3 (8.4+ for Symfony 8)                          |
-| Sylius  | ^2.2                                               |
-| Symfony | ^7.4 \|\| ^8.0 (Symfony 8 requires Sylius 2.3)     |
-| Node    | 22, 24 or 26 (Sylius 2.3 requires ^22.13 or >= 24) |
+|         | Version        |
+|:--------|:---------------|
+| PHP     | ^8.3           |
+| Sylius  | ^2.2           |
+| Symfony | ^7.4 \|\| ^8.0 |
+| Node    | 22, 24 or 26   |
 
 ## Installation
 
