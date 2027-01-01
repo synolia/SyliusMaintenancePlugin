@@ -44,6 +44,38 @@ final class MaintenanceByFileTest extends AbstractWebTestCase
         $this->assertSiteIsInMaintenance($message);
     }
 
+    public function testMaintenanceFileWithNumericMessage(): void
+    {
+        // Dumped as "custom_message: 42", which YAML reads back as an integer
+        $this->configurationFileManager->createMaintenanceFile([
+            'custom_message' => 42,
+        ]);
+
+        self::$client->request('GET', '/en_US/');
+
+        $this->assertSiteIsInMaintenance('42');
+    }
+
+    #[DataProvider('listOfNonStringTokens')]
+    public function testMaintenanceFileWithNonStringToken(
+        ?int $configurationToken,
+        string $token,
+        bool $maintenance,
+    ): void {
+        // Dumped as "token: 123" or "token: null", which YAML reads back as an integer or null
+        $this->configurationFileManager->createMaintenanceFile([
+            'token' => $configurationToken,
+        ]);
+
+        self::$client->request('GET', '/en_US/', ['synolia_maintenance_token' => $token]);
+
+        if ($maintenance) {
+            $this->assertSiteIsInMaintenance();
+        } else {
+            $this->assertSiteIsUp();
+        }
+    }
+
     #[DataProvider('generateDates')]
     public function testMaintenanceFileWithScheduler(
         ?\DateTime $startDate,
@@ -79,6 +111,14 @@ final class MaintenanceByFileTest extends AbstractWebTestCase
         yield [['127.0.0.1', '10.0.0.1'], false];
         yield [['123.123.123.123'], true];
         yield [['123.123.123.123', '10.0.0.1'], true];
+    }
+
+    public static function listOfNonStringTokens(): \Generator
+    {
+        // configurationToken, token, isInMaintenance
+        yield 'numeric token, same token in the request' => [123, '123', false];
+        yield 'numeric token, another token in the request' => [123, '124', true];
+        yield 'token without value, empty token in the request' => [null, '', true];
     }
 
     public static function generateDates(): \Generator
