@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Synolia\SyliusMaintenancePlugin\Factory;
 
+use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Synolia\SyliusMaintenancePlugin\FileManager\ConfigurationFileManager;
 use Synolia\SyliusMaintenancePlugin\Model\MaintenanceConfiguration;
@@ -49,6 +50,12 @@ final readonly class MaintenanceConfigurationFactory
             'allow_admins' => true,
             'enabled' => true,
         ]);
+        // YAML reads an unquoted number as an integer and a key without value as null
+        $toString = static fn (Options $options, string|int|null $value): string => (string) $value;
+        foreach (['custom_message', 'token'] as $option) {
+            $resolver->setAllowedTypes($option, ['string', 'int', 'null']);
+            $resolver->setNormalizer($option, $toString);
+        }
         /**
          * @var array{
          *     'ips': array<string>,
